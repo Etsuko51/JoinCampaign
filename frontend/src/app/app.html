@@ -1,0 +1,150 @@
+<div class="site-shell">
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="JoinCampaign home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M25.1 2.8 8.8 27.1l12.1-3.5-2.1 21.6 20.4-28.1-13.1 3.2L31 2.8z" fill="url(#brand-gradient)" stroke="white" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="m25.1 2.8-3.7 16.4 13.2-3.1L31 2.8z" fill="#ffb02e"/>
+          <defs><linearGradient id="brand-gradient" x1="11" y1="8" x2="38" y2="39" gradientUnits="userSpaceOnUse"><stop stop-color="#ff2f83"/><stop offset="1" stop-color="#ff8d22"/></linearGradient></defs>
+        </svg>
+      </span>
+      <span class="brand-name">Join<span>Campaign</span></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home">Home</a>
+      <a class="nav-link" href="#featured-events">Discover events</a>
+      <a class="nav-link" href="#campaigns">Campaigns</a>
+      <a class="nav-link" href="#about">About</a>
+    </nav>
+
+    <div class="header-actions">
+      @if (searchOpen()) {
+        <label class="search-field">
+          <span class="search-control">
+            <span class="visually-hidden">Search campaigns</span>
+            <input #searchInput type="search" placeholder="Search campaigns" [value]="searchQuery()" (input)="searchQuery.set(searchInput.value)" />
+          </span>
+          <span class="search-control">
+            <span class="visually-hidden">Filter by date</span>
+            <input #dateInput type="date" aria-label="Filter by date" [value]="searchDate()" (input)="searchDate.set(dateInput.value)" />
+          </span>
+        </label>
+      }
+      <button class="icon-button search-toggle" type="button" aria-label="Search campaigns" (click)="toggleSearch()">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="button button-gradient header-cta" href="#featured-events">Explore events <span aria-hidden="true">→</span></a>
+      <button class="icon-button menu-toggle" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.update(open => !open)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  @if (menuOpen()) {
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#home" (click)="menuOpen.set(false)">Home</a>
+      <a href="#featured-events" (click)="menuOpen.set(false)">Discover events</a>
+      <a href="#campaigns" (click)="menuOpen.set(false)">Campaigns</a>
+      <a href="#about" (click)="menuOpen.set(false)">About</a>
+    </nav>
+  }
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-art" role="img" aria-label="A vibrant live concert filled with lights and a cheering crowd"></div>
+      <div class="hero-content">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Find your people. Feel the moment.</span>
+        <h1>Make every<br />moment <span>count.</span></h1>
+        <p class="hero-copy">Discover inspiring campaigns and<br class="desktop-break" /> unforgettable live experiences.</p>
+        <div class="hero-details">
+          <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16M8 13h2m4 0h2m-8 4h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>12 – 31 Dec 2026</span>
+          <span class="detail-divider" aria-hidden="true"></span>
+          <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.8"/></svg>Singapore</span>
+        </div>
+        <a class="button button-gradient hero-cta" href="#campaigns">Explore campaigns <span aria-hidden="true">→</span></a>
+        <div class="hero-note"><span class="note-stars" aria-hidden="true">✦</span> A little something for everyone</div>
+      </div>
+      <div class="hero-sticker" aria-hidden="true"><span>Good<br />things<br />happen<br />together</span><b>✳</b></div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
+    </section>
+
+    <section class="categories-section section-wrap" id="campaigns">
+      <div class="categories-intro">
+        <div>
+          <p class="section-kicker">Find your kind of good</p>
+          <h2>Explore campaign <span>categories</span></h2>
+        </div>
+        <p>From big nights out to little acts of kindness, find the thing that speaks to you.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category-tile music" type="button" [class.selected]="selectedCategory() === 'Music & Culture'" (click)="selectCategory('Music & Culture')">
+          <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M13 23.8V7l15-3v16.8M13 23.8c0 2-2 3.7-5 3.7S3 26 3 24s2-3.7 5-3.7 5 1.5 5 3.5Zm15-3c0 2-2 3.7-5 3.7s-5-1.5-5-3.5 2-3.7 5-3.7 5 1.5 5 3.5ZM13 11l15-3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Music &amp; culture</strong><small>Feel the beat, find your scene</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-tile community" type="button" [class.selected]="selectedCategory() === 'Community'" (click)="selectCategory('Community')">
+          <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="4" stroke="currentColor" stroke-width="2.2"/><circle cx="6.5" cy="13" r="3" stroke="currentColor" stroke-width="2.2"/><circle cx="25.5" cy="13" r="3" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 27v-3.5a7.5 7.5 0 0 1 15 0V27h-15Zm-6 0v-3a5 5 0 0 1 5-5h1m21 8v-3a5 5 0 0 0-5-5h-1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <span><strong>Community</strong><small>Show up for each other</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-tile lifestyle" type="button" [class.selected]="selectedCategory() === 'Lifestyle'" (click)="selectCategory('Lifestyle')">
+          <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 22.5 25.5 2 28 4.5 7.5 25 4 28l1-5.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m16 6-4-4M25 15l4 4M8 13l4 4m0-12 4 4M7 25l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+          <span><strong>Lifestyle</strong><small>Make room for a little you</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
+        </button>
+        <button class="category-tile rewards" type="button" [class.selected]="selectedCategory() === 'Rewards'" (click)="selectCategory('Rewards')">
+          <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 13h20v15H6zM4 7h24v6H4zM16 7v21M16 7H9.5A3.5 3.5 0 1 1 13 3.5C13 6 16 7 16 7Zm0 0h6.5A3.5 3.5 0 1 0 19 3.5C19 6 16 7 16 7Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span><strong>Rewards</strong><small>Nice things for doing good</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="featured-section section-wrap" id="featured-events">
+      <div class="section-heading">
+        <span class="heading-rule"></span>
+        <span class="heading-spark" aria-hidden="true">✦</span>
+        <div>
+          <p class="section-kicker">Make a date with something great</p>
+          <h2>Featured <span>campaigns</span></h2>
+        </div>
+        <span class="heading-rule"></span>
+      </div>
+      @if (searchSummary()) {
+        <p class="results-note">{{ searchSummary() }}</p>
+      }
+      <div class="event-grid">
+        @for (campaign of filteredCampaigns(); track campaign.id) {
+          <article class="event-card">
+            <div class="event-image-link campaign-cover" aria-hidden="true">
+              <span class="event-category">Campaign</span>
+              <span class="image-arrow">#{{ campaign.id }}</span>
+            </div>
+            <div class="event-info">
+              <div class="event-copy">
+                <h3>{{ campaign.name }}</h3>
+                <p>{{ campaign.events.length }} {{ campaign.events.length === 1 ? 'event' : 'events' }}</p>
+              </div>
+              <div class="event-meta">
+                <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="13" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 3v3M13.5 3v3M3.5 8h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{ campaign.startDate | date:'d MMM y' }} – {{ campaign.endDate | date:'d MMM y' }}</span>
+                @for (event of campaign.events; track event.id) {
+                  <span>{{ event.eventType }} · {{ event.timestamp | date:'d MMM y, h:mm a' }}</span>
+                }
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <span aria-hidden="true">✦</span>
+            <h3>No campaigns found just yet</h3>
+            <p>Try another search or choose a different category.</p>
+            <button type="button" (click)="clearFilters()">See all events</button>
+          </div>
+        }
+      </div>
+      <a class="text-link all-events-link" href="#campaigns">See all upcoming events <span aria-hidden="true">→</span></a>
+    </section>
+
+    <app-campaign-banner />
+  </main>
+
+  <app-site-footer />
+</div>
+<router-outlet />

@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Backend (.NET)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build backend",
+      "program": "${workspaceFolder}\\backend\\JoinCampaign.Api\\bin\\Debug\\net10.0\\JoinCampaign.Api.dll",
+      "args": [
+        "--urls",
+        "http://localhost:5080"
+      ],
+      "cwd": "${workspaceFolder}\\backend\\JoinCampaign.Api",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Frontend (Edge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/frontend",
+      "preLaunchTask": "npm: start (frontend)"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Both (Frontend + Backend)",
+      "configurations": [
+        "Backend (.NET)",
+        "Frontend (Edge)"
+      ],
+      "stopAll": true
+    }
+  ]
+}
