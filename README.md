@@ -2,9 +2,9 @@
 
 JoinCampaign is a full-stack campaign discovery experience built with Angular 22 and ASP.NET Core 10.
 
-The frontend presents campaign categories, featured campaigns, search and date filters, and community-focused call-to-action sections. The backend provides an ASP.NET Core API foundation with CORS configuration and a health endpoint.
+The frontend presents campaign categories, featured campaigns, search and date filters, and campaign detail pages. The backend provides an ASP.NET Core API with SQLite persistence.
 
-> **Current integration status:** The Angular application currently uses local TypeScript campaign data. Campaign form/detail components and backend campaign/event models are present, but they are not yet connected through HTTP API calls or a database.
+Campaign detail pages load campaign data and related events from the API.
 
 ## Features
 
@@ -17,8 +17,12 @@ The frontend presents campaign categories, featured campaigns, search and date f
 - Search by campaign name or event type
 - Filter campaigns by event date
 - Featured campaign cards with campaign dates and event details
+- Routed campaign detail pages with related events
+- Campaign detail data loaded with Angular `HttpClient` and RxJS Observables
 - Mobile navigation and expandable search controls
 - ASP.NET Core health endpoint
+- Campaign detail API with an eager-loaded event query
+- SQLite database with sample campaigns initialized on first launch
 - Configurable CORS allowed origins
 - GitHub Actions deployment workflow for Azure App Service
 
@@ -28,6 +32,7 @@ The frontend presents campaign categories, featured campaigns, search and date f
 
 - Angular 22
 - Angular Router
+- Angular `HttpClient`
 - RxJS
 - TypeScript 6
 - Vitest
@@ -37,6 +42,7 @@ The frontend presents campaign categories, featured campaigns, search and date f
 
 - ASP.NET Core 10
 - Controller-based Web API
+- Entity Framework Core with SQLite
 - .NET configuration and CORS middleware
 
 ## Repository structure
@@ -48,6 +54,8 @@ JoinCampaign/
 │   ├── src/
 │   │   ├── app/
 │   │   │   ├── models/campaign.ts
+│   │   │   ├── campaign-detail/
+│   │   │   ├── services/
 │   │   │   └── shared/
 │   │   ├── index.html
 │   │   └── main.ts
@@ -56,7 +64,10 @@ JoinCampaign/
 ├── backend/
 │   └── JoinCampaign.Api/
 │       ├── Controllers/
+│       ├── Data/
+│       ├── DTOs/
 │       ├── Models/
+│       ├── Services/
 │       ├── Properties/
 │       ├── appsettings.json
 │       └── Program.cs
@@ -105,6 +116,9 @@ The API runs at:
 http://localhost:5080
 ```
 
+The API creates `JoinCampaign.db` and initializes sample campaign data on its
+first start. The Angular development server proxies `/api` requests to this API.
+
 ## API
 
 The backend currently exposes:
@@ -112,6 +126,7 @@ The backend currently exposes:
 | Method | Route | Description | Response |
 |---|---|---|---|
 | `GET` | `/api/health` | Reports API availability | `{"status":"healthy"}` |
+| `GET` | `/api/campaigns/{id}` | Returns a campaign and its related events | Campaign detail JSON; `404` when missing |
 
 Example:
 
@@ -119,7 +134,8 @@ Example:
 Invoke-RestMethod http://localhost:5080/api/health
 ```
 
-The backend also contains `Campaign` and `Event` model types, but no campaign CRUD endpoints are implemented yet.
+The `backend/JoinCampaign.Api/Campaigns.http` file includes example requests for
+existing and missing campaigns.
 
 ## CORS configuration
 
@@ -155,7 +171,8 @@ cd frontend
 npm test
 ```
 
-The test suite covers app rendering, local campaign model data, category filtering, search text, date filtering, and filter reset behavior.
+The test suite covers homepage rendering and filters, campaign detail rendering,
+and the campaign API service request.
 
 Build both parts of the application:
 
@@ -203,8 +220,9 @@ Frontend hosting is not included in the current deployment workflow and must be 
 
 ## Development notes
 
-- Frontend campaign records are defined in `frontend/src/app/app.ts`.
+- The homepage uses local campaign summary data; detail views fetch canonical data from the backend.
 - Search and category filters run entirely in the browser.
+- The campaign detail query loads the campaign and related events together with EF Core `Include` to avoid N+1 queries.
 - No authentication or authorization is currently implemented.
-- No persistent backend database is currently configured.
-- `campaign-form` and `campaign-detail` are component scaffolds awaiting their feature implementation.
+- The SQLite database is initialized with demo campaigns on first start; no campaign write endpoints are implemented.
+- `campaign-form` remains a scaffold.

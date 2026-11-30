@@ -1,0 +1,10 @@
+@baseUrl = http://localhost:5080
+
+### Get all campaigns with related events
+GET {{baseUrl}}/api/campaigns
+
+### Get a campaign with related events
+GET {{baseUrl}}/api/campaigns/1
+
+### Get a missing campaign
+GET {{baseUrl}}/api/campaigns/9999

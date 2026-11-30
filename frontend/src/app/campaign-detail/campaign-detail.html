@@ -1,0 +1,71 @@
+<div class="detail-page">
+  <header class="detail-header">
+    <a class="detail-brand" routerLink="/" aria-label="JoinCampaign home">
+      <span class="detail-brand-mark" aria-hidden="true">✦</span>
+      <span>JoinCampaign</span>
+    </a>
+    <a class="detail-home-link" routerLink="/">Back to campaigns</a>
+  </header>
+
+  <main class="detail-main">
+    <a class="detail-back-link" routerLink="/">← All campaigns</a>
+
+    @if (loading()) {
+      <section class="detail-state" role="status">
+        <span class="loading-mark" aria-hidden="true">✦</span>
+        <p>Loading campaign details…</p>
+      </section>
+    } @else if (errorMessage(); as message) {
+      <section class="detail-state error-state" role="alert">
+        <span class="loading-mark" aria-hidden="true">!</span>
+        <h1>{{ message }}</h1>
+        <p>Return to campaigns to discover something else.</p>
+        <a class="detail-button" routerLink="/">Back to campaigns</a>
+      </section>
+    } @else if (campaign(); as campaign) {
+      <section class="campaign-overview">
+        <p class="detail-kicker">A JoinCampaign experience</p>
+        <h1>{{ campaign.name }}</h1>
+        <p class="campaign-dates">
+          <span aria-hidden="true">◷</span>
+          <time [attr.datetime]="campaign.startDate">{{ campaign.startDate | date:'d MMM y' }}</time>
+          <span aria-hidden="true">–</span>
+          <time [attr.datetime]="campaign.endDate">{{ campaign.endDate | date:'d MMM y' }}</time>
+        </p>
+      </section>
+
+      <section class="related-events" aria-labelledby="related-events-title">
+        <div class="related-heading">
+          <div>
+            <p class="detail-kicker">Be there for the moment</p>
+            <h2 id="related-events-title">Related events</h2>
+          </div>
+          <span class="event-count">{{ campaign.events.length }} {{ campaign.events.length === 1 ? 'event' : 'events' }}</span>
+        </div>
+
+        @if (campaign.events.length) {
+          <div class="related-event-list">
+            @for (event of campaign.events; track event.id) {
+              <article class="related-event-card">
+                <span class="event-icon" aria-hidden="true">✦</span>
+                <div class="related-event-info">
+                  <h3>{{ event.eventType }}</h3>
+                  <p>
+                    <time [attr.datetime]="event.timestamp">{{ event.timestamp | date:'EEEE, d MMMM y · h:mm a' }}</time>
+                  </p>
+                </div>
+                <span class="event-number">EVENT {{ event.id }}</span>
+              </article>
+            }
+          </div>
+        } @else {
+          <p class="no-events">There are no events scheduled for this campaign yet.</p>
+        }
+      </section>
+
+      <a class="detail-button" routerLink="/">Explore more campaigns <span aria-hidden="true">→</span></a>
+    }
+  </main>
+
+  <app-site-footer />
+</div>

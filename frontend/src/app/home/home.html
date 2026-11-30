@@ -69,31 +69,40 @@
       <div class="hero-bottom-fade" aria-hidden="true"></div>
     </section>
 
-    <section class="categories-section section-wrap" id="campaigns">
-      <div class="categories-intro">
+    <section class="campaigns-section section-wrap" id="campaigns">
+      <div class="section-heading">
+        <span class="heading-rule"></span>
+        <span class="heading-spark" aria-hidden="true">✦</span>
         <div>
-          <p class="section-kicker">Find your kind of good</p>
-          <h2>Explore campaign <span>categories</span></h2>
+          <p class="section-kicker">Find a cause worth backing</p>
+          <h2>Featured <span>campaigns</span></h2>
         </div>
-        <p>From big nights out to little acts of kindness, find the thing that speaks to you.</p>
+        <span class="heading-rule"></span>
       </div>
-      <div class="category-grid">
-        <button class="category-tile music" type="button" [class.selected]="selectedCategory() === 'Music & Culture'" (click)="selectCategory('Music & Culture')">
-          <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M13 23.8V7l15-3v16.8M13 23.8c0 2-2 3.7-5 3.7S3 26 3 24s2-3.7 5-3.7 5 1.5 5 3.5Zm15-3c0 2-2 3.7-5 3.7s-5-1.5-5-3.5 2-3.7 5-3.7 5 1.5 5 3.5ZM13 11l15-3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span><strong>Music &amp; culture</strong><small>Feel the beat, find your scene</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="category-tile community" type="button" [class.selected]="selectedCategory() === 'Community'" (click)="selectCategory('Community')">
-          <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="4" stroke="currentColor" stroke-width="2.2"/><circle cx="6.5" cy="13" r="3" stroke="currentColor" stroke-width="2.2"/><circle cx="25.5" cy="13" r="3" stroke="currentColor" stroke-width="2.2"/><path d="M8.5 27v-3.5a7.5 7.5 0 0 1 15 0V27h-15Zm-6 0v-3a5 5 0 0 1 5-5h1m21 8v-3a5 5 0 0 0-5-5h-1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-          <span><strong>Community</strong><small>Show up for each other</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="category-tile lifestyle" type="button" [class.selected]="selectedCategory() === 'Lifestyle'" (click)="selectCategory('Lifestyle')">
-          <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 22.5 25.5 2 28 4.5 7.5 25 4 28l1-5.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m16 6-4-4M25 15l4 4M8 13l4 4m0-12 4 4M7 25l4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
-          <span><strong>Lifestyle</strong><small>Make room for a little you</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
-        </button>
-        <button class="category-tile rewards" type="button" [class.selected]="selectedCategory() === 'Rewards'" (click)="selectCategory('Rewards')">
-          <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 13h20v15H6zM4 7h24v6H4zM16 7v21M16 7H9.5A3.5 3.5 0 1 1 13 3.5C13 6 16 7 16 7Zm0 0h6.5A3.5 3.5 0 1 0 19 3.5C19 6 16 7 16 7Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span><strong>Rewards</strong><small>Nice things for doing good</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
-        </button>
+      <div class="campaign-grid">
+        @for (campaign of filteredCampaigns(); track campaign.id) {
+          <article class="campaign-card" [class.selected]="selectedCampaignId() === campaign.id" role="button" tabindex="0" [attr.aria-label]="'Filter events by ' + campaign.name" [attr.aria-pressed]="selectedCampaignId() === campaign.id" (click)="selectCampaign(campaign.id)" (keydown.enter)="selectCampaign(campaign.id)" (keydown.space)="selectCampaign(campaign.id); $event.preventDefault()">
+            <a class="campaign-cover" [routerLink]="['/campaigns', campaign.id]" [attr.aria-label]="'View ' + campaign.name" (click)="$event.stopPropagation()">
+              <span class="event-category">Campaign</span>
+            </a>
+            <div class="event-info">
+              <div class="event-copy">
+                <h3><a [routerLink]="['/campaigns', campaign.id]">{{ campaign.name }}</a></h3>
+                <p>{{ campaign.events.length }} {{ campaign.events.length === 1 ? 'event' : 'events' }}</p>
+              </div>
+              <div class="event-meta">
+                <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="13" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 3v3M13.5 3v3M3.5 8h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{ campaign.startDate | date:'d MMM y' }} – {{ campaign.endDate | date:'d MMM y' }}</span>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <span aria-hidden="true">✦</span>
+            <h3>No campaigns found just yet</h3>
+            <p>Try another search or clear the filters.</p>
+            <button type="button" (click)="clearFilters()">See all campaigns</button>
+          </div>
+        }
       </div>
     </section>
 
@@ -103,30 +112,30 @@
         <span class="heading-spark" aria-hidden="true">✦</span>
         <div>
           <p class="section-kicker">Make a date with something great</p>
-          <h2>Featured <span>campaigns</span></h2>
+          <h2>Featured <span>events</span></h2>
         </div>
         <span class="heading-rule"></span>
       </div>
       @if (searchSummary()) {
         <p class="results-note">{{ searchSummary() }}</p>
       }
+      @if (loading()) {
+        <p class="results-note" role="status">Loading campaigns…</p>
+      } @else if (errorMessage()) {
+        <p class="results-note" role="alert">{{ errorMessage() }}</p>
+      } @else {
       <div class="event-grid">
-        @for (campaign of filteredCampaigns(); track campaign.id) {
+        @for (event of filteredEvents(); track event.id) {
           <article class="event-card">
-            <div class="event-image-link campaign-cover" aria-hidden="true">
-              <span class="event-category">Campaign</span>
-              <span class="image-arrow">#{{ campaign.id }}</span>
-            </div>
+            <a class="event-image-link campaign-cover" [routerLink]="['/campaigns', event.campaignId]" [attr.aria-label]="'View ' + event.campaignName">
+              <span class="event-category">{{ event.campaignName }}</span>
+            </a>
             <div class="event-info">
               <div class="event-copy">
-                <h3>{{ campaign.name }}</h3>
-                <p>{{ campaign.events.length }} {{ campaign.events.length === 1 ? 'event' : 'events' }}</p>
+                <h3><a [routerLink]="['/campaigns', event.campaignId]">{{ event.eventType }}</a></h3>
               </div>
               <div class="event-meta">
-                <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="13" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 3v3M13.5 3v3M3.5 8h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{ campaign.startDate | date:'d MMM y' }} – {{ campaign.endDate | date:'d MMM y' }}</span>
-                @for (event of campaign.events; track event.id) {
-                  <span>{{ event.eventType }} · {{ event.timestamp | date:'d MMM y, h:mm a' }}</span>
-                }
+                <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="13" rx="1.8" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 3v3M13.5 3v3M3.5 8h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{ event.timestamp | date:'d MMM y, h:mm a' }}</span>
               </div>
             </div>
           </article>
@@ -139,6 +148,7 @@
           </div>
         }
       </div>
+      }
       <a class="text-link all-events-link" href="#campaigns">See all upcoming events <span aria-hidden="true">→</span></a>
     </section>
 
@@ -147,4 +157,3 @@
 
   <app-site-footer />
 </div>
-<router-outlet />
