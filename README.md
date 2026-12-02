@@ -91,8 +91,53 @@ JoinCampaign/
 
 [AI Prompt](https://claude.ai/share/1d93a038-72ce-4041-a8ef-a8f93023aca9)
 
-### Changes
+### Final Code
+```text
+public sealed record OrderSummaryDto(
+    int Id,
+    int CustomerId,
+    DateTime CreatedAt,
+    decimal Total);
 
+public sealed record PagedResult<T>(
+    IReadOnlyList<T> Items,
+    int Page,
+    int PageSize,
+    bool HasNextPage);
+
+private const int MaxPage = 10_000;
+private const int MaxPageSize = 200;
+
+public async Task<PagedResult<OrderSummaryDto>> GetOrdersWithTotalAsync(
+    int page = 1,
+    int pageSize = 50,
+    CancellationToken cancellationToken = default)
+{
+    // 10,000 * 200 = 2M max offset, well within int range
+    page = Math.Clamp(page, 1, MaxPage);
+    pageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+
+    // Fetch one extra row to learn whether a next page exists
+    var rows = await _context.Orders
+        .OrderByDescending(o => o.CreatedAt)
+        .ThenBy(o => o.Id)
+        .Skip((page - 1) * pageSize)
+        .Take(pageSize + 1)
+        .Select(o => new OrderSummaryDto(
+            o.Id,
+            o.CustomerId,
+            o.CreatedAt,
+            o.Items.Sum(i => i.Price * i.Quantity)))
+        .ToListAsync(cancellationToken);
+
+    var hasNextPage = rows.Count > pageSize;
+    if (hasNextPage)
+        rows.RemoveAt(rows.Count - 1);
+
+    return new PagedResult<OrderSummaryDto>(rows, page, pageSize, hasNextPage);
+}
+```
+### Changes
 1. DTO projection
    - By applying DTO projection, it not only returns a structured object, but also solves N+1 query risks, unnecessary data retrieval, and computes sum values in SQL instead of memory via LINQ projection.
 2. Pagination
