@@ -1,0 +1,104 @@
+<div class="campaign-form-page">
+  <header class="form-header">
+    <a class="form-brand" routerLink="/" aria-label="JoinCampaign home">
+      <span aria-hidden="true">✦</span>
+      <span>JoinCampaign</span>
+    </a>
+    <a class="form-home-link" routerLink="/">Back to campaigns</a>
+  </header>
+
+  <main class="form-main">
+    <a class="form-back-link" routerLink="/">← All campaigns</a>
+
+    <section class="form-card" aria-labelledby="create-campaign-title">
+      <p class="form-kicker">Bring people together</p>
+      <h1 id="create-campaign-title">Create a campaign</h1>
+      <p class="form-intro">
+        Give your campaign a name and choose the dates it will run.
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="create()" novalidate>
+        @if (errorMessage(); as message) {
+          <p class="form-alert" role="alert">{{ message }}</p>
+        }
+
+        <div class="form-field">
+          <label for="campaign-name">Campaign name</label>
+          <input
+            id="campaign-name"
+            type="text"
+            formControlName="name"
+            autocomplete="off"
+            placeholder="e.g. Community day"
+            (input)="apiErrors.set({}); errorMessage.set(null)"
+            [attr.aria-invalid]="form.controls.name.invalid && form.controls.name.touched"
+            aria-describedby="campaign-name-hint campaign-name-error"
+          />
+          <span id="campaign-name-hint" class="field-hint">
+            Use a unique name, up to 120 characters.
+          </span>
+          @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+            <span id="campaign-name-error" class="field-error">Enter a campaign name.</span>
+          } @else if (form.controls.name.touched && form.controls.name.hasError('maxlength')) {
+            <span id="campaign-name-error" class="field-error">Use 120 characters or fewer.</span>
+          } @else if (form.controls.name.touched && form.controls.name.hasError('invalidCharacters')) {
+            <span id="campaign-name-error" class="field-error">Control characters and angle brackets are not allowed.</span>
+          } @else if (fieldErrors('name').length) {
+            <span id="campaign-name-error" class="field-error">{{ fieldErrors('name').join(' ') }}</span>
+          }
+        </div>
+
+        <div class="date-fields">
+          <div class="form-field">
+            <label for="campaign-start-date">Start date</label>
+            <input
+              id="campaign-start-date"
+              type="date"
+              formControlName="startDate"
+              [min]="today"
+              (input)="apiErrors.set({}); errorMessage.set(null)"
+              [attr.aria-invalid]="(form.controls.startDate.invalid || form.hasError('startDateInPast')) && form.controls.startDate.touched"
+              aria-describedby="campaign-start-hint campaign-start-error"
+            />
+            <span id="campaign-start-hint" class="field-hint">Today or a future date.</span>
+            @if (form.controls.startDate.touched && form.controls.startDate.hasError('required')) {
+              <span id="campaign-start-error" class="field-error">Choose a start date.</span>
+            } @else if (form.hasError('startDateInPast') && form.controls.startDate.touched) {
+              <span id="campaign-start-error" class="field-error">The start date cannot be in the past.</span>
+            } @else if (fieldErrors('startDate').length) {
+              <span id="campaign-start-error" class="field-error">{{ fieldErrors('startDate').join(' ') }}</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="campaign-end-date">End date</label>
+            <input
+              id="campaign-end-date"
+              type="date"
+              formControlName="endDate"
+              [min]="endDateMinimum"
+              (input)="apiErrors.set({}); errorMessage.set(null)"
+              [attr.aria-invalid]="(form.controls.endDate.invalid || form.hasError('endDateNotAfterStart')) && form.controls.endDate.touched"
+              aria-describedby="campaign-end-hint campaign-end-error"
+            />
+            <span id="campaign-end-hint" class="field-hint">The same day or a later date is allowed.</span>
+            @if (form.controls.endDate.touched && form.controls.endDate.hasError('required')) {
+              <span id="campaign-end-error" class="field-error">Choose an end date.</span>
+            } @else if (form.hasError('endDateNotAfterStart') && form.controls.endDate.touched) {
+              <span id="campaign-end-error" class="field-error">The end date cannot be before the start date.</span>
+            } @else if (fieldErrors('endDate').length) {
+              <span id="campaign-end-error" class="field-error">{{ fieldErrors('endDate').join(' ') }}</span>
+            }
+          </div>
+        </div>
+
+        <button class="form-submit" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Creating campaign…' : 'Create campaign' }}
+          @if (!saving()) {
+            <span aria-hidden="true">→</span>
+          }
+        </button>
+      </form>
+    </section>
+  </main>
+</div>

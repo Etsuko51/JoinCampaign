@@ -6,6 +6,12 @@ export interface Campaign {
   events: CampaignEvent[];
 }
 
+export interface CreateCampaignRequest {
+  name: string;
+  startDate: string;
+  endDate: string;
+}
+
 export interface CampaignEvent {
   id: number;
   eventType: string;

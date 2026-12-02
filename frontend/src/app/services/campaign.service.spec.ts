@@ -61,4 +61,26 @@ describe('CampaignService', () => {
     expect(request.request.method).toBe('GET');
     request.flush(response);
   });
+
+  it('should create a campaign with the supplied dates', () => {
+    const payload = {
+      name: 'Community day',
+      startDate: '2026-12-20T00:00:00.000+08:00',
+      endDate: '2026-12-20T23:59:59.999+08:00',
+    };
+    const response = {
+      id: 8,
+      ...payload,
+      events: [],
+    };
+
+    service.create(payload).subscribe((campaign) => {
+      expect(campaign).toEqual(response);
+    });
+
+    const request = httpTestingController.expectOne('/api/campaigns');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual(payload);
+    request.flush(response);
+  });
 });

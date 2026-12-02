@@ -12,6 +12,10 @@ public sealed class CampaignDbContext(DbContextOptions<CampaignDbContext> option
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Campaign>()
+            .HasIndex(campaign => campaign.Name)
+            .IsUnique();
+
+        modelBuilder.Entity<Campaign>()
             .HasMany(campaign => campaign.Events)
             .WithOne()
             .HasForeignKey(campaignEvent => campaignEvent.CampaignId)

@@ -1,5 +1,7 @@
 using JoinCampaign.Api.Data;
 using JoinCampaign.Api.DTOs;
+using JoinCampaign.Api.Models;
+using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 namespace JoinCampaign.Api.Services;
@@ -53,4 +55,52 @@ public sealed class CampaignService(CampaignDbContext dbContext) : ICampaignServ
                     .ToArray()))
             .SingleOrDefaultAsync(cancellationToken);
     }
+
+    public async Task<CampaignResponse> CreateAsync(
+        CreateCampaignRequest request,
+        CancellationToken cancellationToken)
+    {
+        var name = request.Name.Trim();
+        var nameExists = await dbContext.Campaigns
+            .AnyAsync(
+                campaign => EF.Functions.Collate(campaign.Name, "NOCASE") == name,
+                cancellationToken);
+
+        if (nameExists)
+        {
+            throw new CampaignNameAlreadyExistsException();
+        }
+
+        var campaign = new Campaign
+        {
+            Name = name,
+            StartDate = request.StartDate.UtcDateTime,
+            EndDate = request.EndDate.UtcDateTime
+        };
+
+        dbContext.Campaigns.Add(campaign);
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException exception) when (
+                    exception.InnerException is SqliteException
+                    {
+                        SqliteErrorCode: 19,
+                        SqliteExtendedErrorCode: 2067
+                    })
+        {
+            throw new CampaignNameAlreadyExistsException();
+        }
+
+        return new CampaignResponse(
+            campaign.Id,
+            campaign.Name,
+            campaign.StartDate,
+            campaign.EndDate,
+            []);
+    }
 }
+
+public sealed class CampaignNameAlreadyExistsException()
+    : Exception("A campaign with this name already exists.");

@@ -34,7 +34,7 @@
       <button class="icon-button search-toggle" type="button" aria-label="Search campaigns" (click)="toggleSearch()">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>
-      <a class="button button-gradient header-cta" href="#featured-events">Explore events <span aria-hidden="true">→</span></a>
+      <a class="button button-gradient header-cta" routerLink="/campaigns/new">Create campaign</a>
       <button class="icon-button menu-toggle" type="button" aria-label="Toggle navigation" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.update(open => !open)">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       </button>

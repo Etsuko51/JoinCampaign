@@ -8,3 +8,33 @@ GET {{baseUrl}}/api/campaigns/1
 
 ### Get a missing campaign
 GET {{baseUrl}}/api/campaigns/9999
+
+### Create a campaign
+POST {{baseUrl}}/api/campaigns
+Content-Type: application/json
+
+{
+  "name": "Community day 2027",
+  "startDate": "2027-01-15T00:00:00.000+08:00",
+  "endDate": "2027-01-17T23:59:59.999+08:00"
+}
+
+### Duplicate names return a validation problem
+POST {{baseUrl}}/api/campaigns
+Content-Type: application/json
+
+{
+  "name": "  community DAY 2027 ",
+  "startDate": "2027-01-20T00:00:00.000+08:00",
+  "endDate": "2027-01-21T23:59:59.999+08:00"
+}
+
+### Invalid dates return field validation errors
+POST {{baseUrl}}/api/campaigns
+Content-Type: application/json
+
+{
+  "name": "Invalid date example",
+  "startDate": "2027-01-15T00:00:00.000+08:00",
+  "endDate": "2027-01-15T00:00:00.000+08:00"
+}

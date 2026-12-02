@@ -25,6 +25,8 @@ partial class CampaignDbContextModelSnapshot : ModelSnapshot
             entity.Property<string>("Name").IsRequired().HasColumnType("TEXT");
             entity.Property<DateTime>("StartDate").HasColumnType("TEXT");
             entity.HasKey("Id");
+            entity.HasIndex("Name")
+                .IsUnique();
             entity.ToTable("Campaigns");
         });
 
